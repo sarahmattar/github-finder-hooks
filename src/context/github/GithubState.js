@@ -10,21 +10,6 @@ import {
 	SET_LOADING,
 } from '../types';
 
-// eslint-disable-next-line
-let githubClientId;
-// eslint-disable-next-line
-let githubClientSecret;
-
-// check the environment to see if it is development or production
-
-if (process.env.NODE_ENV !== 'production') {
-	githubClientId = process.env.REACT_APP_GITHUB_CLIENT_ID;
-	githubClientSecret = process.env.REACT_APP_GITHUB_CLIENT_SECRET;
-} else {
-	githubClientId = process.env.GITHUB_CLIENT_ID;
-	githubClientSecret = process.env.GITHUB_CLIENT_SECRET;
-}
-
 const GithubState = (props) => {
 	const initialState = {
 		users: [],
@@ -45,7 +30,7 @@ const GithubState = (props) => {
 		setLoading();
 		// console.log(text);
 		const res = await axios.get(
-			`https://api.github.com/search/users?q=${text}&client_id=${githubClientId}&${githubClientSecret}`
+			`https://api.github.com/search/users?q=${text}`
 		);
 		// setUsers(res.data.items);
 		dispatch({ type: SEARCH_USERS, payload: res.data.items });
@@ -57,7 +42,7 @@ const GithubState = (props) => {
 		setLoading();
 
 		const res = await axios.get(
-			`https://api.github.com/users/${username}?client_id=${githubClientId}&${githubClientSecret}`
+			`https://api.github.com/users/${username}`
 		);
 		console.log(res.data);
 
@@ -70,7 +55,7 @@ const GithubState = (props) => {
 		setLoading();
 
 		const res = await axios.get(
-			`https://api.github.com/users/${username}/repos?per_page=5&sort=created:asc&client_id=${githubClientId}&${githubClientSecret}`
+			`https://api.github.com/users/${username}/repos?per_page=5&sort=created:asc`
 		);
 		dispatch({ type: GET_REPOS, payload: res.data });
 	};
