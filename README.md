@@ -18,7 +18,7 @@ Netlify - a cloud based platform for app and website hosting.
 
 This project uses Yarn for package management. To install dependencies, please run `yarn install`. 
 
-To launch the app in development mode , please run `yarn dev`. 
+To launch the app in development mode, please run `yarn start`. 
 
 ### Netlify Deployment Notes
 
