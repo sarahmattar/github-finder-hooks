@@ -8,7 +8,7 @@ Brad walked us through a step by step refactor of the [github-finder-props-state
 
 GitHub API - querying GitHub users, user information, and repositories. 
 
-Create-React-App - a simple setup for scaffolding a React client. 
+Vite - the dev server and build tool, running React 19 and React Router 7. The app started on Create React App and moved to Vite in 2026.
 
 FontAwesome - a library of icons passed in as props and then embedded with [@FortAwesome's](https://github.com/@fortawesome) `<FontAwesomeIcon/>` component. 
 
@@ -18,14 +18,12 @@ Netlify - a cloud based platform for app and website hosting.
 
 This project uses Yarn for package management. To install dependencies, please run `yarn install`. 
 
-To launch the app in development mode, please run `yarn start`. 
+To launch the app in development mode, please run `yarn dev` (or `yarn start`). Other scripts: `yarn build` builds the production bundle into `build/`, `yarn preview` serves that build locally, and `yarn lint` runs ESLint.
 
 ### Netlify Deployment Notes
 
 To keep Netlify deploys stable, this repo pins Node at the project level using `.nvmrc` and `netlify.toml`.
 
 If you change Node versions later, update both files together.
-
-This project also uses an explicit production `browserslist` in `package.json` to avoid Babel target resolution errors seen in CI (for example, invalid `opera_mobile` target failures).
 
 If Netlify still reports old runtime behavior after config updates, run a "Clear cache and deploy site" in Netlify.
