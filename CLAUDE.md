@@ -28,9 +28,9 @@ Yarn is the package manager (`yarn.lock`).
 - `AlertState` holds a single alert, either `null` or `{ msg, type }`, which clears itself after 5 seconds.
 - Components consume context with `useContext(GithubContext)` / `useContext(AlertContext)` instead of receiving props.
 
-## GitHub API credentials
+## GitHub API
 
-`GithubState.js` reads `REACT_APP_GITHUB_CLIENT_ID` / `REACT_APP_GITHUB_CLIENT_SECRET` in development (put them in `.env.local`, which is gitignored). In production it reads `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`. CRA only inlines `REACT_APP_*` variables, so the production values are `undefined` in the built bundle. Also, the secret is appended as `&${secret}` with no `client_secret=` key. Keep both in mind when touching API auth.
+All GitHub API calls are anonymous, with no credentials, so they get GitHub's anonymous rate limits per visitor's browser (search: 10 requests per minute). Don't put a token or OAuth secret in client code: anything in the bundle is public. Higher limits would need a server-side proxy, such as a Netlify function holding the token.
 
 ## Netlify / Node version
 
