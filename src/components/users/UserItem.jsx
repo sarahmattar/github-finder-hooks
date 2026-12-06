@@ -1,8 +1,7 @@
 import React from 'react';
-import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
-const UserItem = ({ user: { avatar_url, html_url, login } }) => {
+const UserItem = ({ user: { avatar_url, login } }) => {
 	return (
 		<div className='card text-center'>
 			{' '}
@@ -22,10 +21,6 @@ const UserItem = ({ user: { avatar_url, html_url, login } }) => {
 			</div>
 		</div>
 	);
-};
-
-UserItem.propTypes = {
-	user: PropTypes.object.isRequired,
 };
 
 export default UserItem;

@@ -1,6 +1,6 @@
 import React from 'react';
 import './App.css';
-import { BrowserRouter as Router, Switch, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router';
 import { faGithub } from '@fortawesome/free-brands-svg-icons';
 
 import GithubState from './context/github/GithubState';
@@ -22,16 +22,12 @@ const App = () => {
 						<Navbar title='GitHub Finder' icon={faGithub} />
 						<div className='container'>
 							<Alert />
-							<Switch>
-								<Route exact path='/' component={Home} />
-								<Route exact path='/about' component={About} />
-								<Route
-									exact
-									path='/user/:login'
-									component={User}
-								/>
-								<Route component={NotFound} />
-							</Switch>
+							<Routes>
+								<Route path='/' element={<Home />} />
+								<Route path='/about' element={<About />} />
+								<Route path='/user/:login' element={<User />} />
+								<Route path='*' element={<NotFound />} />
+							</Routes>
 						</div>
 					</div>
 				</Router>

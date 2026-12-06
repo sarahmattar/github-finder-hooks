@@ -1,5 +1,5 @@
 import React, { useEffect, Fragment, useContext } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
 	faCheckCircle,
@@ -10,19 +10,20 @@ import GithubContext from '../../context/github/githubContext';
 import Spinner from '../layout/Spinner';
 import Repos from '../repos/Repos';
 
-const User = ({ match }) => {
+const User = () => {
+	const { login: loginParam } = useParams();
 	//establish context and then destructure
 	const githubContext = useContext(GithubContext);
 	const { getUser, loading, user, repos, getUserRepos } = githubContext;
 
 	//useEffect hook replaces the lifecycle method for componentDidMount().
 	useEffect(() => {
-		getUser(match.params.login);
-		getUserRepos(match.params.login);
-		//eslint-disable-next-line
-	}, []);
-
-	//the empty set of brackets allows the useEffect hook to run only once.
+		getUser(loginParam);
+		getUserRepos(loginParam);
+		// getUser/getUserRepos are recreated on every GithubState render, so
+		// listing them would refetch in a loop. Refetch only when the URL changes.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [loginParam]);
 
 	const {
 		name,
