@@ -16,7 +16,7 @@ Yarn 1 is the package manager (`yarn.lock`).
 - `yarn preview`: serve the production build locally
 - `yarn lint`: ESLint flat config (`eslint.config.js`) with the react-hooks and react-refresh plugins
 - There is no test runner and there are no tests.
-- `package.json` `engines` pins Node 24.4.1. Yarn refuses to run on another Node version; use `nvm use` (reads `.nvmrc`) or pass `--ignore-engines`.
+- `package.json` `engines` requires Node 26 (`26.x`). Yarn refuses to run on another major version; use `nvm use` (reads `.nvmrc`) or pass `--ignore-engines`.
 
 ## Architecture
 
@@ -40,6 +40,6 @@ All GitHub API calls are anonymous, with no credentials, so they get GitHub's an
 
 ## Netlify / Node version
 
-- Node is pinned to `24.4.1` in `.nvmrc`, `netlify.toml` (`NODE_VERSION`), and `package.json` `engines`. Update all three together.
+- Node is pinned to major version 26 in `.nvmrc` (`26`), `netlify.toml` (`NODE_VERSION = "26"`), and `package.json` `engines` (`26.x`). Update all three together.
 - `netlify.toml` sets the build command (`yarn build`) and publish directory (`build`).
 - If Netlify still shows old runtime behavior after a config change, use "Clear cache and deploy site".
